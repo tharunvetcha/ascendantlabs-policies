@@ -19,9 +19,9 @@ Backups
 
 A backup is a single file with all your chats, messages, attachments and chat groups (not what's in the Trash), plus your chat-lock PIN in hashed form (see Chat lock). You can make one yourself in Settings -> Backup -> "Export backup", or turn on "Automatic backups" there (daily, weekly or monthly). Automatic backups are run by Android in the background, when the battery and storage aren't low.
 
-• Where backups are saved. Every backup is saved in the app's private storage. On Android 10 and later, Self Chat also tries to keep a copy of the newest backup in your phone's Downloads/SelfChat folder; each new copy replaces the previous one. If a copy can't be made (for example, because storage is full), the previous copy stays there. A copy left by an earlier installation of the app isn't replaced or removed. On Android 9 and earlier there is no Downloads copy.
-• Who can see the Downloads copy. It is an ordinary file in your phone's shared storage. You can see it in a file manager, and so can any app you have allowed to access your files.
-• It stays after you uninstall. Uninstalling Self Chat deletes the backups in its private storage, but not the copy in Downloads/SelfChat. Delete that copy yourself with a file manager if you don't want to keep it. On Android 9 and earlier, uninstalling deletes every backup unless you shared or moved one first.
+• Where backups are saved. Every backup is saved inside the app. On Android 10 and later, Self Chat also tries to keep a copy of your newest backup in your phone's Downloads/SelfChat folder. If a copy can't be saved there (for example, when storage is full), that folder may hold an older backup. File manager apps, and apps you've given access to your files, can see the files in it.
+• If you uninstall. Uninstalling Self Chat deletes everything stored inside the app, including the backups there. The copy in Downloads/SelfChat stays, so you can restore it later; delete it with a file manager if you don't want it. On Android 9 and earlier there's no Downloads copy, so share or move a backup before you uninstall.
+• Moving to a new phone. Copy a backup file to the new phone, for example with the Share button next to a backup in Settings -> Backup -> "Import backup", or by copying the file from Downloads/SelfChat. Then, on the new phone, open Settings -> Backup -> "Import backup" and pick the file (if the app lists backups of its own first, tap "Choose a different file...").
 • Old automatic backups are removed automatically. After each new backup, Self Chat keeps the 3 newest automatic backups, plus the newest one that is between about a week and a month old and the newest one older than a month, and deletes the other automatic backups. If storage is running low it may also delete older automatic backups, but only if that frees enough room for the next backup, and never the 2 newest; otherwise it deletes none and shows a warning in Settings -> Backup. Backups you made yourself (and backups from older versions of the app) are never deleted automatically.
 • Deleting a backup. Settings -> Backup -> "Import backup" lists the backups in the app's private storage, each with a delete button. Use a file manager to delete the copy in Downloads/SelfChat.
 • A backup is a snapshot. Deleting chats or messages afterwards doesn't remove them from backups you already have.
@@ -29,24 +29,19 @@ A backup is a single file with all your chats, messages, attachments and chat gr
 
 How backups are encrypted
 
-Backup files are encrypted with AES-256-GCM, so a backup found on its own can't be opened with an ordinary archive or text tool. Its file name still shows that it's a Self Chat backup and when it was made. The encryption key is built into the app and is the same in every copy of Self Chat; there is no password of your own. Because of that:
-
-• anyone who has your backup file and installs Self Chat can restore it and read every chat that isn't locked;
-• locked chats stay locked in the app behind the PIN saved with the backup, but the chat lock doesn't encrypt them separately. Someone with technical skill could read everything in the file, including locked chats, either by extracting the key from the app or by working out your PIN from the backup (see Chat lock).
-
-The encryption protects against casual viewing, not against someone who is determined to read your backup. Keep and share backup files as carefully as the chats in them.
+Backup files are encrypted, so they can't be opened or read with ordinary apps or file viewers. This protects against casual viewing, not against someone deliberately examining the file. The encryption key is part of Self Chat itself; there is no separate backup password. This means anyone who has your backup file can restore it in Self Chat and read the chats in it that aren't locked, and someone with technical skill could also get into the locked chats in it. Treat backup files like the chats they contain: keep or share them only where you trust.
 
 Chat lock and biometric unlock
 
-• You can set one PIN in Settings -> Security and use it to lock individual chats. The PIN is six digits. The PIN itself is never stored; only a salted hash of it is kept, which is deliberately slow to check. After repeated wrong PINs, the app makes you wait before you can try again.
-• Opening a locked chat requires the PIN. Inside the app, its message text is hidden in search, starred messages, reminders, Trash and other lists; the chat's name is still shown in your chat list. The lock controls access within the app; it doesn't encrypt the chat's content on your device.
-• Unlocking with your phone's biometrics (such as a fingerprint) is optional and requires a PIN. It uses Android's own biometric prompt: Self Chat only learns whether it succeeded and never sees or stores any biometric data.
-• Turning the PIN off unlocks every chat.
-• Backups include the PIN's hash, not the PIN itself, so locked chats are still locked after a restore. Because a PIN has only six digits, the hash can't keep it secret from someone who has your backup file and the technical skill to decrypt it: they could try every possible PIN against the hash on their own computer, where the app's waiting periods don't apply. The lock is a barrier inside the app, not strong protection for a backup in someone else's hands. If you restore onto a phone without a PIN, the app asks before using the backup's PIN. A phone that already has a PIN always keeps its own; if the backup's PIN is different and the backup has locked chats, you need to enter the backup's PIN to restore it.
+• You can lock individual chats with a six-digit PIN, set in Settings -> Security. A locked chat needs your PIN (or your phone's biometrics, such as a fingerprint, if you turn that on) to open, and its messages are hidden in search and other lists. Its name still shows in your chat list.
+• The lock keeps chats private while you use the app; it doesn't encrypt them. Self Chat never stores your PIN itself, only a hashed form of it. After several wrong tries, the app makes you wait.
+• Biometric unlock uses Android's own prompt. Self Chat never receives your fingerprint or other biometric data.
+• Turning off the PIN unlocks all chats.
+• Backups include your PIN in hashed form, so restored chats stay locked. Because a six-digit PIN has a limited number of combinations, the hash in a backup can be attacked offline by someone who has the file, where the app's waiting periods don't apply. So the chat lock protects your chats in everyday use of the app, not against someone deliberately examining a backup. When you restore onto a phone that already has a PIN, it keeps its own PIN, and you may be asked for the backup's PIN.
 
 Reminder notifications
 
-A reminder notification shows the chat's name and the message text. Depending on your phone's lock-screen settings, it may be visible on your lock screen. A reminder set on a message in a locked chat shows only "Locked chat" and "You have a reminder" instead. The notification content is fixed when the reminder is set: a reminder you set before locking a chat can still show its text, and one set before you edited the message or renamed the chat shows the earlier text or name. Set the reminder again afterwards if that matters to you. Self Chat doesn't send notifications anywhere; if you've connected a watch or another device that mirrors your phone's notifications, Android may show them there too.
+Reminders appear as ordinary Android notifications showing the chat name and message, so they may be visible on your lock screen, depending on your phone's settings. For a locked chat, the notification shows only "Locked chat" and "You have a reminder". A reminder set before you locked the chat, edited the message or renamed the chat still shows the earlier details, so set it again if that matters. Self Chat doesn't send notifications anywhere, though Android may also show them on a connected watch or other device that mirrors your notifications.
 
 Deleting your data
 
@@ -56,7 +51,7 @@ There's no account and no copy of your data anywhere but your own device, so the
 • Disappearing messages. If you turn these on for a chat (after 24 hours, 7 days or 90 days), its new messages are deleted automatically when that time is up, unless you saved them.
 • Erasing everything. Settings -> Data -> "Delete all chats & messages" permanently deletes every chat, message and attachment, including what is in the Trash. "Reset app to factory defaults" does the same and also clears your settings, your chat-lock PIN and your automatic-backup schedule.
 • Neither of these deletes your backups. Backups in the app's private storage and the copy in Downloads/SelfChat are kept, and can restore everything. Delete them as described under Backups if you want them gone too.
-• Uninstalling the app removes everything stored in its private storage, including the backups there, but not the backup copy in Downloads/SelfChat (Android 10 and later).
+• Uninstalling the app deletes everything stored inside it, including the backups there. The copy in Downloads/SelfChat (Android 10 and later) stays.
 
 Permissions the app may request
 
