@@ -47,50 +47,55 @@
 <p class="updated">Last updated: November 29, 2026</p>
 
 <div class="highlight">
-  <strong>Short version:</strong> Self Chat does not collect your data and
-  does not send it to the developer or to any server. Everything you write is
-  stored on your device and stays there until you delete it, or until a
-  setting you chose (such as disappearing messages) deletes it. Backups are
-  files on your device too, and they stay there unless you choose to share or
-  move them; see <a href="#backups">Backups</a> for where they are saved and
-  how to delete them.
+  <strong>Short version:</strong> Self Chat is made by Ascendant Labs. It does
+  not collect your data, and your chats and attachments are never sent to us
+  or to any server. Everything you write is stored on your phone and stays
+  there until you delete it, or until a setting you chose (such as
+  disappearing messages) deletes it. Backups are files on your phone too, and
+  they stay there unless you choose to share or move them; see
+  <a href="#backups">Backups</a> for where they are saved and how to delete
+  them.
 </div>
 
 <h2>What Self Chat is</h2>
 <p>
-  Self Chat is a personal journaling app styled like a messaging app, where
-  every "chat" is a thread you write to yourself. It is designed to work
-  100% offline.
+  Self Chat is a personal journaling app for Android, made by Ascendant Labs
+  ("we", "us"). It looks like a messaging app, but every "chat" is a thread
+  you write to yourself. It is designed to work completely offline.
 </p>
 
-<h2>Data collection</h2>
+<h2>What Self Chat stores, and what it sends</h2>
 <p>
-  Self Chat does not have a backend server, does not make network requests,
-  does not use analytics or crash-reporting SDKs, and does not show ads.
-  There is no account to create and no sign-in. Nothing you type, attach, or
-  do inside the app is ever sent anywhere.
+  <strong>What Self Chat stores on your phone.</strong> The chats, messages
+  and attachments (photos, videos, voice notes and documents) you add, your
+  chat groups and settings, and, if you set one, your chat-lock PIN in a
+  protected form (see <a href="#chat-lock">Chat lock</a>). All of this is kept
+  in the app's private storage on your phone, which other apps can't read,
+  plus any backup files (see <a href="#backups">Backups</a>).
 </p>
 
-<h2>Where your data lives</h2>
 <p>
-  All chats, messages, and attachments (photos, videos, voice notes,
-  documents) are stored in a local SQLite database and local file storage on
-  your device only, in the app's private storage that other apps can't read.
-  Before you uninstall the app or move to a new phone, make a backup in
-  Settings &rarr; Backup (see <a href="#backups">Backups</a>). The app never
-  uploads your data or your backups anywhere.
+  <strong>What Self Chat sends: nothing.</strong> Self Chat has no server and
+  doesn't connect to the internet. There is no account or sign-in, no ads, and
+  no analytics, advertising or tracking tools. Your chats, attachments and
+  anything else you do in the app are never sent to us, to a server or to
+  anyone else. Information leaves your phone only if you choose to share or
+  move it yourself, for example by sharing a backup file or a message with
+  another app. If you tap a web link in a message, it opens in your phone's
+  browser or another app.
 </p>
 
 <h2 id="backups">Backups</h2>
 <p>
   A backup is a single file with all your chats, messages, attachments and
-  chat groups (not what's in the Trash), plus your chat-lock PIN in hashed
-  form (see
-  <a href="#chat-lock">Chat lock</a>). You can make one yourself in
-  Settings &rarr; Backup &rarr; "Export backup", or turn on "Automatic
-  backups" there (daily, weekly or monthly). Automatic backups are run by
-  Android in the background, when the battery and storage aren't low.
+  chat groups (not what's in the Trash), plus your chat-lock PIN in its
+  protected form (see <a href="#chat-lock">Chat lock</a>). You can make one
+  yourself in Settings &rarr; Backup &rarr; "Export backup", or turn on
+  "Automatic backups" there (daily, weekly or monthly). Automatic backups are
+  made by Android in the background, when the battery and storage aren't low.
+  Make a backup before you uninstall the app or move to a new phone.
 </p>
+
 <ul>
   <li><strong>Where backups are saved.</strong> Every backup is saved inside
     the app. On Android 10 and later, Self Chat also tries to keep a copy of
@@ -99,8 +104,8 @@
     full), that folder may hold an older backup. File manager apps, and apps
     you've given access to your files, can see the files in it.</li>
   <li><strong>If you uninstall.</strong> Uninstalling Self Chat deletes
-    everything stored inside the app, including the backups there. The copy
-    in Downloads/SelfChat stays, so you can restore it later; delete it with a
+    everything stored inside the app, including the backups there. The copy in
+    Downloads/SelfChat stays, so you can restore it later; delete it with a
     file manager if you don't want it. On Android 9 and earlier there's no
     Downloads copy, so share or move a backup before you uninstall.</li>
   <li><strong>Moving to a new phone.</strong> Copy a backup file to the new
@@ -114,77 +119,79 @@
     newest one that is between about a week and a month old and the newest one
     older than a month, and deletes the other automatic backups. If storage is
     running low it may also delete older automatic backups, but only if that
-    frees enough room for the next backup, and never the 2 newest; otherwise it
-    deletes none and shows a warning in Settings &rarr; Backup. Backups you
+    frees enough room for the next backup, and never the 2 newest; otherwise
+    it deletes none and shows a warning in Settings &rarr; Backup. Backups you
     made yourself (and backups from older versions of the app) are never
     deleted automatically.</li>
   <li><strong>Deleting a backup.</strong> Settings &rarr; Backup &rarr;
-    "Import backup" lists the backups in the app's private storage, each with
-    a delete button. Use a file manager to delete the copy in
-    Downloads/SelfChat.</li>
+    "Import backup" lists the backups saved inside the app, each with a delete
+    button. Use a file manager to delete the copy in Downloads/SelfChat.</li>
   <li><strong>A backup is a snapshot.</strong> Deleting chats or messages
     afterwards doesn't remove them from backups you already have.</li>
-  <li><strong>Backups never leave your phone on their own.</strong> They are
-    only sent somewhere if you share or move them yourself, for example with
+  <li><strong>Backups never leave your phone on their own.</strong> They go
+    somewhere else only if you share or move them yourself, for example with
     the Share button in Settings &rarr; Backup.</li>
 </ul>
 
-<h2>How backups are encrypted</h2>
+<h2>How backups are protected</h2>
 <p>
-  Backup files are encrypted, so they can't be opened or read with ordinary
-  apps or file viewers. This protects against casual viewing, not against
-  someone deliberately examining the file. The encryption key is part of Self
-  Chat itself; there is no separate backup password. This means anyone who
-  has your backup file can restore it in Self Chat and read the chats in it
-  that aren't locked, and someone with technical skill could also get into the
-  locked chats in it. Treat backup files like the chats they contain: keep or
-  share them only where you trust.
+  Backup files are encrypted, so ordinary apps and file viewers can't open or
+  read them. This stops casual snooping, but it isn't strong protection: the
+  key that unlocks backups is built into Self Chat, and there's no separate
+  backup password. So anyone who has your backup file can restore it in Self
+  Chat and read the chats in it that aren't locked, and someone with technical
+  skill could also get into the locked chats. Keep backup files only in places
+  you trust, and share them only with people you trust.
 </p>
 
 <h2 id="chat-lock">Chat lock and biometric unlock</h2>
 <ul>
   <li>You can lock individual chats with a six-digit PIN, set in Settings
-    &rarr; Security. A locked chat needs your PIN (or your phone's biometrics,
-    such as a fingerprint, if you turn that on) to open, and its messages are
+    &rarr; Security. A locked chat needs your PIN (or your fingerprint or
+    other biometric unlock, if you turn that on) to open, and its messages are
     hidden in search and other lists. Its name still shows in your chat
     list.</li>
-  <li>The lock keeps chats private while you use the app; it doesn't encrypt
-    them. Self Chat never stores your PIN itself, only a hashed form of it.
-    After several wrong tries, the app makes you wait.</li>
-  <li>Biometric unlock uses Android's own prompt. Self Chat never receives
-    your fingerprint or other biometric data.</li>
+  <li>The lock stops other people from opening those chats in the app; it
+    doesn't encrypt them. Self Chat doesn't store your PIN itself, only a
+    scrambled version used to check it. After several wrong tries, the app
+    makes you wait.</li>
+  <li>Biometric unlock uses Android's own fingerprint or face screen. Self
+    Chat never receives your fingerprint or other biometric data, only whether
+    it matched.</li>
   <li>Turning off the PIN unlocks all chats.</li>
-  <li>Backups include your PIN in hashed form, so restored chats stay locked.
-    Because a six-digit PIN has a limited number of combinations, the hash in
-    a backup can be attacked offline by someone who has the file, where the
-    app's waiting periods don't apply. So the chat lock protects your chats in
-    everyday use of the app, not against someone deliberately examining a
-    backup. When you restore onto a phone that already has a PIN, it keeps its
-    own PIN, and you may be asked for the backup's PIN.</li>
+  <li>Backups include the scrambled version of your PIN, so restored chats
+    stay locked. But a six-digit PIN has only a million possible combinations,
+    and the app's waiting periods don't apply to a copied backup file, so
+    someone with technical skill who has the file could find the PIN by trying
+    them all. The chat lock protects your chats while you use the app, not
+    against someone who examines a backup file. When you restore onto a phone
+    that already has a PIN, that phone keeps its own PIN, and you may be asked
+    for the backup's PIN.</li>
 </ul>
 
 <h2>Reminder notifications</h2>
 <p>
-  Reminders appear as local Android notifications on your phone. For a chat
-  that isn't locked, a reminder notification may show the chat name and the
-  reminder's message. For a locked chat, it shows only "Locked chat" and "You
-  have a reminder". When you lock or unlock a chat, rename it or edit a
-  message, Self Chat tries to update its reminder notifications to match. If a
-  notification can't be hidden when you lock a chat, the app warns you. After
-  a rename or an edit, an update that fails isn't reported, so a notification
-  may still show the earlier name or message until you set the reminder again.
-  Depending on your phone's settings, Android may show notifications on your
-  lock screen and on a connected watch or other device that mirrors your
-  notifications. Self Chat doesn't send their contents to a server or to other
-  people.
+  Reminders appear as normal notifications that the app creates on your phone.
+  For a chat that isn't locked, a reminder notification may show the chat name
+  and the reminder's message. For a locked chat, it shows only "Locked chat"
+  and "You have a reminder". When you lock or unlock a chat, rename it or edit
+  a message, Self Chat tries to update its reminder notifications to match. If
+  an update fails, an earlier notification may still show the old name or
+  message: when you lock a chat, the app warns you if it couldn't hide one;
+  after a rename or an edit, a failed update isn't reported, so set the
+  reminder again if it matters. Depending on your phone's settings, Android
+  may show notifications on your lock screen and on a connected watch or other
+  device that mirrors your notifications. Self Chat doesn't send their
+  contents to us, to a server or to other people.
 </p>
 
 <h2>Deleting your data</h2>
 <p>
-  There's no account and no copy of your data anywhere but your own
-  device, so there's nothing to "request" deletion of from us — deleting
-  is entirely in your hands, and immediate.
+  Your data is kept on your phone until you delete it. We have no account for
+  you and no copy of your data, so there's nothing to ask us to delete —
+  deleting is entirely in your hands, and immediate.
 </p>
+
 <ul>
   <li><strong>Trash.</strong> A chat or message you delete goes to an in-app
     Trash, where it is deleted forever automatically after 30 days. You can
@@ -197,8 +204,8 @@
     attachment, including what is in the Trash. "Reset app to factory
     defaults" does the same and also clears your settings, your chat-lock PIN
     and your automatic-backup schedule.</li>
-  <li><strong>Neither of these deletes your backups.</strong> Backups in the
-    app's private storage and the copy in Downloads/SelfChat are kept, and can
+  <li><strong>Neither of these deletes your backups.</strong> Backups saved
+    inside the app and the copy in Downloads/SelfChat are kept, and can
     restore everything. Delete them as described under
     <a href="#backups">Backups</a> if you want them gone too.</li>
   <li><strong>Uninstalling the app</strong> deletes everything stored inside
@@ -210,34 +217,36 @@
 <ul>
   <li><strong>Notifications</strong> — to show reminders you set on your own
     messages.</li>
-  <li><strong>Camera</strong> — only when you choose to take a photo or
-    video from inside the app.</li>
+  <li><strong>Camera</strong> — only when you choose to take a photo or video
+    from inside the app.</li>
   <li><strong>Photos / videos / files</strong> — only when you choose to
     attach existing media to a message.</li>
   <li><strong>Microphone</strong> — when you choose to record a voice note,
-    and whenever you open the in-app camera (it requests microphone access
-    up front in case you decide to record a video).</li>
+    and whenever you open the in-app camera (it asks for microphone access up
+    front in case you decide to record a video).</li>
   <li><strong>Alarms &amp; reminders</strong> (Android 12+) — to schedule
     reminder notifications at the exact time you pick.</li>
   <li><strong>Biometrics</strong> (such as a fingerprint) — only if you turn
     on biometric unlock for locked chats.</li>
 </ul>
+
 <p>
-  Each of these is used solely to provide the corresponding in-app feature
-  and never leaves your device.
+  Each of these is used only for its own feature, and nothing the app gets
+  through them leaves your phone unless you share it yourself.
 </p>
 
 <h2>Third parties</h2>
 <p>
-  Self Chat does not integrate any third-party analytics, advertising, or
-  tracking SDKs, and does not share data with any third party, because it
-  does not collect any data to share in the first place.
+  Self Chat contains no third-party analytics, advertising or tracking tools,
+  and we don't share your data with anyone, because we never receive it. If
+  you share a backup file or a message yourself, it goes only where you choose
+  to send it.
 </p>
 
 <h2>Children's privacy</h2>
 <p>
-  Self Chat does not knowingly collect any information from anyone,
-  including children, since it collects no information at all.
+  Self Chat does not knowingly collect any information from anyone, including
+  children, since it collects no information at all.
 </p>
 
 <h2>Changes to this policy</h2>
@@ -248,7 +257,8 @@
 
 <h2>Contact</h2>
 <p>
-  Questions about this policy can be sent to
+  Self Chat is developed by Ascendant Labs. Questions about this policy can be
+  sent to
   <a href="mailto:hello.ascendantlabs@gmail.com">hello.ascendantlabs@gmail.com</a>.
 </p>
 
