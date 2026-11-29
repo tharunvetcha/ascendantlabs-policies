@@ -1,5 +1,5 @@
 Self Chat — Privacy Policy
-Last updated: November 28, 2026
+Last updated: November 29, 2026
 
 Short version: Self Chat does not collect, transmit, or share any of your data with anyone — including the developer, who never receives a copy of anything. Everything you write is stored on your device and stays there until you delete it, or until a setting you chose (such as disappearing messages) deletes it. Backups are files on your device too; see Backups for where they are saved and how to delete them.
 
@@ -41,7 +41,7 @@ Chat lock and biometric unlock
 
 Reminder notifications
 
-Reminders appear as ordinary Android notifications showing the chat name and message, so they may be visible on your lock screen, depending on your phone's settings. For a locked chat, the notification shows only "Locked chat" and "You have a reminder". A reminder set before you locked the chat, edited the message or renamed the chat still shows the earlier details, so set it again if that matters. Self Chat doesn't send notifications anywhere, though Android may also show them on a connected watch or other device that mirrors your notifications.
+Reminders appear as ordinary Android notifications. For a chat that isn't locked, a reminder notification may show the chat name and the reminder's message. For a locked chat, it shows only "Locked chat" and "You have a reminder". When you lock or unlock a chat, rename it or edit a message, Self Chat updates its reminder notifications to match, and tells you if a notification couldn't be hidden when you locked a chat. Depending on your phone's settings, Android may show notifications on your lock screen and on a connected watch or other device that mirrors your notifications. Self Chat itself doesn't send notifications anywhere.
 
 Deleting your data
 
